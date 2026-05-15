@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>archived session</title>
+  <base href="./">
+  <link rel="stylesheet" href="css/crt.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/overlays.css">
+</head>
+<body>
+  <div id="crt-monitor">
+    <div id="crt-screen">
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="playback-static" aria-hidden="true"></div>
+
+      <section id="desktop" class="hidden">
+        <div class="wallpaper">
+          <div class="wall-date-wrap" id="wall-date">
+            <span class="wall-date">16 мая</span>
+            <div class="wall-hearts" id="wall-hearts" aria-hidden="true"></div>
+          </div>
+        </div>
+        <nav class="desktop-icons" aria-label="Applications">
+          <button type="button" class="desktop-icon" data-app="messages">
+            <span class="icon-glyph icon-messages" aria-hidden="true"></span>
+            <span class="icon-label">Messages</span>
+          </button>
+          <button type="button" class="desktop-icon" data-app="gallery">
+            <span class="icon-glyph icon-gallery" aria-hidden="true"></span>
+            <span class="icon-label">Gallery</span>
+          </button>
+          <button type="button" class="desktop-icon" data-app="cassette">
+            <span class="icon-glyph icon-cassette" aria-hidden="true"></span>
+            <span class="icon-label">Cassette</span>
+          </button>
+          <button type="button" class="desktop-icon" data-app="shutdown">
+            <span class="icon-glyph icon-shutdown" aria-hidden="true"></span>
+            <span class="icon-label">Shutdown</span>
+      
+          </button>
+        </nav>
+
+        <div id="window-layer">
+          <article class="retro-window hidden" id="win-messages" data-app="messages">
+            <header class="window-titlebar">
+              <span class="window-title">Messages — archived log</span>
+              <button type="button" class="window-close" aria-label="Close">×</button>
+            </header>
+            <div class="window-body messages-body">
+              <div class="messages-log" id="messages-log"></div>
+            </div>
+          </article>
+
+          <article class="retro-window hidden" id="win-gallery" data-app="gallery">
+            <header class="window-titlebar">
+              <span class="window-title">Gallery — image viewer</span>
+              <button type="button" class="window-close" aria-label="Close">×</button>
+            </header>
+            <div class="window-body gallery-body">
+              <div class="gallery-frame">
+                <div class="gallery-slides" id="gallery-slides"></div>
+              </div>
+              <p class="gallery-caption" id="gallery-caption"></p>
+            </div>
+          </article>
+
+          <article class="retro-window hidden" id="win-cassette" data-app="cassette">
+            <header class="window-titlebar">
+              <span class="window-title">Cassette — tape player</span>
+              <button type="button" class="window-close" aria-label="Close">×</button>
+            </header>
+            <div class="window-body cassette-body">
+              <div class="tape-deck">
+                <div class="tape-window">
+                  <div class="tape-reel reel-left" id="reel-left"></div>
+                  <div class="tape-band"></div>
+                  <div class="tape-reel reel-right" id="reel-right"></div>
+                </div>
+                <button type="button" class="cassette-play-btn" id="cassette-play">Play</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="scan-overlay">
+    <div class="scan-inner">
+      <p class="scan-line" id="scan-line"></p>
+      <div class="scan-bar-wrap">
+        <div class="scan-bar-fill" id="scan-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="boot-overlay">
+    <p class="boot-text">restoring archived session...</p>
+  </div>
+
+  
+      </div>
+    </div>
+  </div>
+
+  <div id="final-overlay" hidden>
+    <p class="final-text">начнём заново?</p>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body> <script>
+window.addEventListener("load", () => {
+  document.querySelector("#boot-overlay")?.remove();
+  document.querySelector("#final-overlay")?.remove();
+
+  const desktop = document.querySelector("#desktop");
+  if (desktop) {
+    desktop.style.display = "block";
+    desktop.style.opacity = "1";
+    desktop.style.visibility = "visible";
+  }
+
+  document.body.style.background = "#1a1f2a";
+});
+</script>
+</html>

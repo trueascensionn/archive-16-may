@@ -1,0 +1,184 @@
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.05);
+  overflow: hidden;
+}
+
+.wallpaper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-navy);
+  background-image: url("../wallpaper/desktop_wallpaper.svg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(3px) brightness(0.58);
+}
+
+.wall-date-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#wall-date {
+  pointer-events: auto;
+}
+
+.wall-date {
+  position: absolute;
+  right: 12%;
+  bottom: 18%;
+  font-family: Tahoma, "MS Sans Serif", Geneva, sans-serif;
+  font-size: 42px;
+  letter-spacing: 0.12em;
+  color: rgba(200, 210, 225, 0.35);
+  text-shadow:
+    0 0 20px rgba(120, 150, 190, 0.25),
+    0 0 40px rgba(80, 110, 150, 0.12);
+  filter: blur(0.3px);
+  user-select: none;
+  pointer-events: auto;
+}
+
+.wall-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heart-particle {
+  position: absolute;
+  color: rgba(180, 150, 170, 0.45);
+  text-shadow: 0 0 8px rgba(200, 160, 180, 0.5);
+  filter: blur(1.2px);
+  animation: heartFloat linear forwards;
+  pointer-events: none;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-90px) scale(1);
+    opacity: 0;
+  }
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 24px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100px;
+  padding: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #d4dae3;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-align: center;
+}
+
+.desktop-icon:hover,
+.desktop-icon:focus-visible {
+  outline: none;
+  border-color: rgba(120, 140, 170, 0.25);
+  background: rgba(20, 28, 45, 0.4);
+}
+
+.desktop-icon:hover .icon-label,
+.desktop-icon:focus-visible .icon-label {
+  color: #e2e8f0;
+  text-shadow: 0 0 10px rgba(180, 200, 220, 0.5);
+}
+
+.icon-glyph {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #5a6475;
+  background: linear-gradient(180deg, #4a5260 0%, #353c48 100%);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.14),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35),
+    0 0 6px rgba(80, 100, 130, 0.2);
+  position: relative;
+}
+
+.icon-messages::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  width: 26px;
+  height: 17px;
+  border: 1px solid var(--accent-blue);
+  background: rgba(30, 40, 60, 0.6);
+}
+
+.icon-gallery::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 24px;
+  height: 20px;
+  border: 1px solid var(--accent-green);
+  background: rgba(25, 45, 40, 0.5);
+}
+
+.icon-cassette::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 14px;
+  width: 30px;
+  height: 14px;
+  background: var(--panel);
+  border: 1px solid var(--text-dim);
+  box-shadow: inset 4px 0 0 var(--accent-blue), inset -4px 0 0 var(--accent-blue);
+}
+
+.icon-shutdown::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 9px;
+  width: 3px;
+  height: 20px;
+  background: #a8b0bc;
+  box-shadow: -7px 14px 0 -4px #a8b0bc, 7px 14px 0 -4px #a8b0bc;
+}
+
+#window-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#window-layer .retro-window {
+  pointer-events: auto;
+}
